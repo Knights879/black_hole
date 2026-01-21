@@ -18,7 +18,7 @@ I hope it works :/
 
 Edit: After completion of project -
 
-Thank you everyone for checking out the video, if you haven't it explains code in detail: https://www.youtube.com/watch?v=8-B6ryuBkCM
+Thank you everyone for checking out the video, if you haven't it explains code in detail: <https://www.youtube.com/watch?v=8-B6ryuBkCM>
 
 ## **Building Requirements:**
 
@@ -33,23 +33,24 @@ Thank you everyone for checking out the video, if you haven't it explains code i
 ## **Build Instructions:**
 
 1. Clone the repository:
-	-  `git clone https://github.com/kavan010/black_hole.git`
+   - `git clone https://github.com/kavan010/black_hole.git`
 2. CD into the newly cloned directory
-	- `cd ./black_hole` 
+   - `cd ./black_hole`
 3. Install dependencies with Vcpkg
-	- `vcpkg install`
+   - `vcpkg install`
 4. Get the vcpkg cmake toolchain file path
-	- `vcpkg integrate install`
-	- This will output something like : `CMake projects should use: "-DCMAKE_TOOLCHAIN_FILE=/path/to/vcpkg/scripts/buildsystems/vcpkg.cmake"`
+   - `vcpkg integrate install`
+   - This will output something like : `CMake projects should use: "-DCMAKE_TOOLCHAIN_FILE=/path/to/vcpkg/scripts/buildsystems/vcpkg.cmake"`
 5. Create a build directory
-	- `mkdir build`
+   - `mkdir build`
 6. Configure project with CMake
-	-  `cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=/path/to/vcpkg/scripts/buildsystems/vcpkg.cmake`
-	- Use the vcpkg cmake toolchain path from above
+   - `cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=/path/to/vcpkg/scripts/buildsystems/vcpkg.cmake`
+   - If that doesn't work, try adding `-DVCPKG_TARGET_TRIPLET=x64-windows` to the end
+   - Use the vcpkg cmake toolchain path from above
 7. Build the project
-	- `cmake --build build`
+   - `cmake --build build`
 8. Run the program
-	- The executables will be located in the build folder
+   - The executables will be located in the build folder
 
 ### Alternative: Debian/Ubuntu apt workaround
 
@@ -58,12 +59,13 @@ If you don't want to use vcpkg, or you just need a quick way to install the nati
 ```bash
 sudo apt update
 sudo apt install build-essential cmake \
-	libglew-dev libglfw3-dev libglm-dev libgl1-mesa-dev
+   libglew-dev libglfw3-dev libglm-dev libgl1-mesa-dev
 ```
 
 This provides the GLEW, GLFW, GLM and OpenGL development files so `find_package(...)` calls in `CMakeLists.txt` can locate the libraries. After installing, run the `cmake -B build -S .` and `cmake --build build` commands as shown in the Build Instructions.
 
 ## **How the code works:**
+
 for 2D: simple, just run 2D_lensing.cpp with the nessesary dependencies installed.
 
 for 3D: black_hole.cpp and geodesic.comp work together to run the simuation faster using GPU, essentially it sends over a UBO and geodesic.comp runs heavy calculations using that data.

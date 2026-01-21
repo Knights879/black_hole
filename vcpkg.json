@@ -1,7 +1,8 @@
 {
-    "dependencies": [
-        "glfw3",
-        "glm",
-        "glew"
-    ]
+  "dependencies": [
+    "glfw3",
+    "glm",
+    "glew"
+  ],
+  "builtin-baseline": "01e159b519b7e791cc5bb3548663a26d9c0922a3"
 }
