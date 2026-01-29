@@ -370,7 +370,7 @@ void raytrace(vector<unsigned char> &pixels, int W, int H)
          // construct your Ray
          Ray ray(camera.pos, dir);
 
-         const int MAX_STEPS = 10000;
+         const int MAX_STEPS = 40000;
          const double D_LAMBDA = 1e7;
          const double ESCAPE_R = 1e14;
 
@@ -504,6 +504,7 @@ int main()
    auto t0 = Clock::now();
    lastPrintTime = std::chrono::duration<double>(t0.time_since_epoch()).count();
 
+   cout << "Frame start..." << endl;  // Debug line
    while (!glfwWindowShouldClose(engine.window)) {
       raytrace(pixels, engine.WIDTH, engine.HEIGHT);
       engine.renderScene(pixels, engine.WIDTH, engine.HEIGHT);
@@ -513,7 +514,7 @@ int main()
       auto t1 = Clock::now();
       double now = std::chrono::duration<double>(t1.time_since_epoch()).count();
       if (now - lastPrintTime >= 1.0) {
-         cout << "FPS: " << framesCount / (now - lastPrintTime) << "\n";
+         cout << "FPS: " << framesCount / (now - lastPrintTime) << endl;
          framesCount = 0;
          lastPrintTime = now;
       }
